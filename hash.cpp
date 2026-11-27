@@ -1,5 +1,6 @@
 #include <cassert>
 #include <iostream>
+#include <stack>
 #define MAX 11
 
 using namespace std;
@@ -8,47 +9,43 @@ struct Node {
     int data;
     Node *left;
     Node *right;
-    Node(int val) : data(val), left(nullptr), right(nullptr) {}
+    Node(int val) {
+        data = val;
+        left = nullptr;
+        right = nullptr;
+    }
 };
 
 class BST {
 private:
     Node *root;
-    void destroy(Node *node);
-    bool searchNode(Node *node, int x) const;
-    bool insertNode(Node *&node, int x);
-    bool removeNode(Node *&node, int x);
-    Node *findMin(Node *node) const;
-    void inorder(Node *node) const;
-
 public:
     BST();
     ~BST();
-    bool search(int x) const;
-    bool insert(int x);
-    bool remove(int x);
-    void printInorder() const;
+    bool search(int);
+    bool insert(int);
+    bool remove(int);
+    void display();
 };
 
 class HashTable {
 private:
     BST *table[MAX];
     int size;
-    int hash(int) const;
+    int hash(int);
 public:
     HashTable();
     ~HashTable();
-    bool search(int) const;
+    bool search(int);
     bool insert(int);
     bool remove(int);
-    int getSize() const;
-    void display() const;
+    int getSize();
+    void display();
 };
 
 int main() {
     HashTable ht;
 
-    // Insert elements, including collisions for MAX = 11 (e.g., 14, 25, 36, 3, 47 -> bucket 3)
     int values[] = {39, 14, 54, 31, 30, 44, 6, 20, 112, 87, 62, 518, 77, 25, 36, 3, 47, -8};
     int count = sizeof(values) / sizeof(values[0]);
 
@@ -57,7 +54,7 @@ int main() {
     }
     assert(ht.getSize() == count);
 
-    // Duplicate insert must fail and leave size unchanged
+    // Duplicate insert fails
     assert(ht.insert(14) == false);
     assert(ht.getSize() == count);
 
@@ -67,7 +64,7 @@ int main() {
     }
     assert(ht.search(999) == false);
 
-    // Remove leaf, one-child, two-child nodes in bucket 3 (14, 25, 36, 3, 47) and root/negative key
+    // Remove leaf, one-child, two-child, negative, and missing elements
     assert(ht.remove(14) == true);
     assert(ht.search(14) == false);
     assert(ht.search(25) == true);
@@ -86,24 +83,127 @@ int main() {
     return 0;
 }
 
-int HashTable::hash(int x) const {
+BST::BST() {
+    root = nullptr;
+}
+
+BST::~BST() {
+    while (root != nullptr) {
+        remove(root->data);
+    }
+}
+
+bool BST::search(int x) {
+    Node *curr = root;
+    while (curr != nullptr) {
+        if (x == curr->data) return true;
+        if (x < curr->data) {
+            curr = curr->left;
+        } else {
+            curr = curr->right;
+        }
+    }
+    return false;
+}
+
+bool BST::insert(int x) {
+    Node *parent = nullptr;
+    Node *curr = root;
+
+    while (curr != nullptr) {
+        if (x == curr->data) return false;
+        parent = curr;
+        if (x < curr->data) {
+            curr = curr->left;
+        } else {
+            curr = curr->right;
+        }
+    }
+
+    Node *newNode = new Node(x);
+    if (parent == nullptr) {
+        root = newNode;
+    } else if (x < parent->data) {
+        parent->left = newNode;
+    } else {
+        parent->right = newNode;
+    }
+    return true;
+}
+
+bool BST::remove(int x) {
+    Node *parent = nullptr;
+    Node *curr = root;
+
+    while (curr != nullptr && curr->data != x) {
+        parent = curr;
+        if (x < curr->data) {
+            curr = curr->left;
+        } else {
+            curr = curr->right;
+        }
+    }
+
+    if (curr == nullptr) return false;
+
+    if (curr->left != nullptr && curr->right != nullptr) {
+        Node *succParent = curr;
+        Node *succ = curr->right;
+        while (succ->left != nullptr) {
+            succParent = succ;
+            succ = succ->left;
+        }
+        curr->data = succ->data;
+        parent = succParent;
+        curr = succ;
+    }
+
+    Node *child = (curr->left != nullptr) ? curr->left : curr->right;
+    if (parent == nullptr) {
+        root = child;
+    } else if (parent->left == curr) {
+        parent->left = child;
+    } else {
+        parent->right = child;
+    }
+
+    delete curr;
+    return true;
+}
+
+void BST::display() {
+    stack<Node *> s;
+    Node *curr = root;
+    while (curr != nullptr || !s.empty()) {
+        while (curr != nullptr) {
+            s.push(curr);
+            curr = curr->left;
+        }
+        curr = s.top();
+        s.pop();
+        cout << curr->data << " ";
+        curr = curr->right;
+    }
+}
+
+int HashTable::hash(int x) {
     return ((x % MAX) + MAX) % MAX;
 }
 
 HashTable::HashTable() {
-    size=0;
-    for(int i = 0; i<MAX; i++) {
+    size = 0;
+    for (int i = 0; i < MAX; i++) {
         table[i] = new BST();
     }
 }
 
 HashTable::~HashTable() {
-    for(int i = 0; i<MAX; i++) {
+    for (int i = 0; i < MAX; i++) {
         delete table[i];
     }
 }
 
-bool HashTable::search(int x) const {
+bool HashTable::search(int x) {
     int idx = hash(x);
     return table[idx]->search(x);
 }
@@ -126,98 +226,14 @@ bool HashTable::remove(int x) {
     return false;
 }
 
-int HashTable::getSize() const {
+int HashTable::getSize() {
     return size;
 }
 
-void HashTable::display() const {
+void HashTable::display() {
     for (int i = 0; i < MAX; i++) {
         cout << "[" << i << "]: ";
-        table[i]->printInorder();
+        table[i]->display();
         cout << "\n";
     }
-}
-
-BST::BST() : root(nullptr) {}
-
-BST::~BST() {
-    destroy(root);
-}
-
-void BST::destroy(Node *node) {
-    if (node == nullptr) return;
-    destroy(node->left);
-    destroy(node->right);
-    delete node;
-}
-
-bool BST::searchNode(Node *node, int x) const {
-    if (node == nullptr) return false;
-    if (x == node->data) return true;
-    if (x < node->data) return searchNode(node->left, x);
-    return searchNode(node->right, x);
-}
-
-bool BST::insertNode(Node *&node, int x) {
-    if (node == nullptr) {
-        node = new Node(x);
-        return true;
-    }
-    if (x < node->data) return insertNode(node->left, x);
-    if (x > node->data) return insertNode(node->right, x);
-    return false;
-}
-
-Node *BST::findMin(Node *node) const {
-    while (node != nullptr && node->left != nullptr) {
-        node = node->left;
-    }
-    return node;
-}
-
-bool BST::removeNode(Node *&node, int x) {
-    if (node == nullptr) return false;
-    if (x < node->data) return removeNode(node->left, x);
-    if (x > node->data) return removeNode(node->right, x);
-
-    if (node->left == nullptr && node->right == nullptr) {
-        delete node;
-        node = nullptr;
-    } else if (node->left == nullptr) {
-        Node *temp = node;
-        node = node->right;
-        delete temp;
-    } else if (node->right == nullptr) {
-        Node *temp = node;
-        node = node->left;
-        delete temp;
-    } else {
-        Node *succ = findMin(node->right);
-        node->data = succ->data;
-        return removeNode(node->right, succ->data);
-    }
-    return true;
-}
-
-void BST::inorder(Node *node) const {
-    if (node == nullptr) return;
-    inorder(node->left);
-    cout << node->data << " ";
-    inorder(node->right);
-}
-
-bool BST::search(int x) const {
-    return searchNode(root, x);
-}
-
-bool BST::insert(int x) {
-    return insertNode(root, x);
-}
-
-bool BST::remove(int x) {
-    return removeNode(root, x);
-}
-
-void BST::printInorder() const {
-    inorder(root);
 }
