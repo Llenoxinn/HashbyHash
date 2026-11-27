@@ -1,6 +1,6 @@
 # Hashuh — DSA & LeetCode Hashing Study Playbook
 
-A C++ study collection of **11 classic Hashing & Hash Table problems** (Easy, Medium, and Hard), modeled after [`heaps-dont-lie`](../Heap-Heap-Hooray) to build **LeetCode pattern recognition**, collision-resolution intuition (**Open Hashing / Separate Chaining** vs. **Closed Hashing / Linear Probing**), and clean from-scratch C++ implementations.
+A C++ study collection of **11 classic Hashing & Hash Table problems** (Easy, Medium, and Hard), modeled after [`heaps-dont-lie`](https://github.com/Llenoxinn/Heap-Heap-Hooray/tree/main/heaps-dont-lie) to build **LeetCode pattern recognition**, collision-resolution intuition (**Open Hashing / Separate Chaining** vs. **Closed Hashing / Linear Probing**), and clean from-scratch C++ implementations.
 
 Every problem provides **two standalone C++ solutions**:
 1. **Standard C++ (`<slug>.cpp`)**: Implements its own custom `HashSet`, `HashMap`, or hashing logic from scratch (no `std::unordered_map` or `std::unordered_set`) using `std::vector` / `std::string` where helpful.
@@ -71,3 +71,11 @@ g++ -std=c++17 -Wall -Wextra hashuh/easy/01-design-hashset.cpp -o hashset.exe
 g++ -std=c++17 -Wall -Wextra hashuh/easy/01-design-hashset-array.cpp -o hashset_raw.exe
 .\hashset_raw.exe
 ```
+
+---
+
+## Companion Resources
+
+- **Repository Root:** [`HashbyHash`](../README.md) · [`hashnotes.md`](../hashnotes.md) · [`hash.cpp`](../hash.cpp)
+- **Coursework Hub:** [`Data-Structures-Machine-Problems`](https://github.com/Llenoxinn/Data-Structures-Machine-Problems) (BST chaining in `hash.cpp` builds on [`MP 11`](https://github.com/Llenoxinn/Data-Structures-Machine-Problems/tree/main/MP%2011))
+- **Sibling Playbook:** [`Heap-Heap-Hooray / heaps-dont-lie`](https://github.com/Llenoxinn/Heap-Heap-Hooray/tree/main/heaps-dont-lie) — Heap & Priority Queue DSA/LeetCode Playbook
