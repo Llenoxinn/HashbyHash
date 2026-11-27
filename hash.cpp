@@ -1,4 +1,5 @@
-#include<iostream>
+#include <cassert>
+#include <iostream>
 #define MAX 11
 
 using namespace std;
@@ -33,17 +34,60 @@ class HashTable {
 private:
     BST *table[MAX];
     int size;
+    int hash(int) const;
 public:
     HashTable();
     ~HashTable();
-    bool search(int);
+    bool search(int) const;
     bool insert(int);
     bool remove(int);
+    int getSize() const;
+    void display() const;
 };
 
 int main() {
+    HashTable ht;
+
+    // Insert elements, including collisions for MAX = 11 (e.g., 14, 25, 36, 3, 47 -> bucket 3)
+    int values[] = {39, 14, 54, 31, 30, 44, 6, 20, 112, 87, 62, 518, 77, 25, 36, 3, 47, -8};
+    int count = sizeof(values) / sizeof(values[0]);
+
+    for (int i = 0; i < count; i++) {
+        assert(ht.insert(values[i]) == true);
+    }
+    assert(ht.getSize() == count);
+
+    // Duplicate insert must fail and leave size unchanged
+    assert(ht.insert(14) == false);
+    assert(ht.getSize() == count);
+
+    // Search existing and missing elements
+    for (int i = 0; i < count; i++) {
+        assert(ht.search(values[i]) == true);
+    }
+    assert(ht.search(999) == false);
+
+    // Remove leaf, one-child, two-child nodes in bucket 3 (14, 25, 36, 3, 47) and root/negative key
+    assert(ht.remove(14) == true);
+    assert(ht.search(14) == false);
+    assert(ht.search(25) == true);
+    assert(ht.search(36) == true);
+    assert(ht.search(3) == true);
+    assert(ht.search(47) == true);
+
+    assert(ht.remove(36) == true);
+    assert(ht.remove(-8) == true);
+    assert(ht.remove(999) == false);
+    assert(ht.getSize() == count - 3);
+
+    cout << "All HashTable tests passed! Current size: " << ht.getSize() << "\n";
+    ht.display();
 
     return 0;
+}
+
+int HashTable::hash(int x) const {
+    return ((x % MAX) + MAX) % MAX;
 }
 
 HashTable::HashTable() {
@@ -59,21 +103,39 @@ HashTable::~HashTable() {
     }
 }
 
-bool HashTable::search(int x) {
-    int idx=x%MAX;
-    return table[idx].search(x);
+bool HashTable::search(int x) const {
+    int idx = hash(x);
+    return table[idx]->search(x);
 }
 
 bool HashTable::insert(int x) {
-    int idx=x%MAX;
-    size++;
-    return table[idx].insert(x);
+    int idx = hash(x);
+    if (table[idx]->insert(x)) {
+        size++;
+        return true;
+    }
+    return false;
 }
 
 bool HashTable::remove(int x) {
-    int idx=x%MAX;
-    size--;
-    return table[idx].remove(x);
+    int idx = hash(x);
+    if (table[idx]->remove(x)) {
+        size--;
+        return true;
+    }
+    return false;
+}
+
+int HashTable::getSize() const {
+    return size;
+}
+
+void HashTable::display() const {
+    for (int i = 0; i < MAX; i++) {
+        cout << "[" << i << "]: ";
+        table[i]->printInorder();
+        cout << "\n";
+    }
 }
 
 BST::BST() : root(nullptr) {}
