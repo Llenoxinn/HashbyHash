@@ -13,7 +13,7 @@ This repository covers hashing fundamentals, collision-resolution strategies (**
   - `hash(int x)` — Negative-safe modulo hash `((x % MAX) + MAX) % MAX`.
   - `insert(int x)` / `search(int x)` / `remove(int x)` — Delegates bucket operations to each slot's `BST` while tracking total `size`.
   - `getSize()` / `display()` — Reports item count and prints each bucket's inorder traversal, verified by assertion tests in `main()`.
-- [`hashuh/`](hashuh/README.md) — **DSA & LeetCode Hashing Playbook**: 11 Easy, Medium, and Hard hashing problems with 7 pattern recognition triggers, step-by-step traces, and dual from-scratch C++ implementations (standard C++ without `std::unordered_map`/`std::unordered_set`, plus pure raw-array C++).
+- [`hashuh/`](hashuh/README.md) — **DSA & LeetCode Hashing Playbook**: 22 Easy, Medium, and Hard hashing problems across 9 pattern recognition triggers, with comprehensive step-by-step approach guides & dry-run traces and dual from-scratch C++ implementations (standard C++ without `std::unordered_map`/`std::unordered_set`, plus pure raw-array C++).
 
 ## Complexity Reference (Hash Table)
 
@@ -46,7 +46,7 @@ g++ -std=c++17 -Wall -Wextra hash.cpp -o hash.exe
 - [x] Direct-index motivation, modulo hashing & Birthday Paradox collisions ([`hashnotes.md`](hashnotes.md))
 - [x] Separate Chaining (Open Hashing) with per-bucket BSTs ([`hash.cpp`](hash.cpp))
 - [x] Linear Probing (Closed Hashing) with `EMPTY` / `OCCUPIED` / `DELETED` states ([`hashuh/`](hashuh/README.md))
-- [x] 11 DSA & LeetCode Hashing Problems across 7 patterns ([`hashuh/`](hashuh/README.md))
+- [x] 22 DSA & LeetCode Hashing Problems across 9 patterns ([`hashuh/`](hashuh/README.md))
 
 ## Related Repositories
 
