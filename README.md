@@ -14,6 +14,7 @@ This repository covers hashing fundamentals, collision-resolution strategies (**
   - `insert(int x)` / `search(int x)` / `remove(int x)` — Delegates bucket operations to each slot's `BST` while tracking total `size`.
   - `getSize()` / `display()` — Reports item count and prints each bucket's inorder traversal, verified by assertion tests in `main()`.
 - [`hashuh/`](hashuh/README.md) — **DSA & LeetCode Hashing Playbook**: 22 Easy, Medium, and Hard hashing problems across 9 pattern recognition triggers, with comprehensive step-by-step approach guides & dry-run traces and dual from-scratch C++ implementations (standard C++ without `std::unordered_map`/`std::unordered_set`, plus pure raw-array C++).
+- [`cmsc123/`](cmsc123/README.md) — **CMSC 123 Hashing Long Exam Reviewer**: Structured around the two 50-point exam sections — **Part 1: Implementation** (6 twisted data structure drills: sorted chaining, backward-shift deletion, quadratic/double hashing, zero-alloc rehash, dual tables in 1 array, and `hash.cpp` BST-chaining extensions), **Part 2: Application** (6 strict ADT-only problems + full Linear Probing vs. LL-Chaining vs. BST-Chaining complexity analyses), plus a **100-point Mock Long Exam & Answer Key**.
 
 ## Complexity Reference (Hash Table)
 
@@ -47,6 +48,7 @@ g++ -std=c++17 -Wall -Wextra hash.cpp -o hash.exe
 - [x] Separate Chaining (Open Hashing) with per-bucket BSTs ([`hash.cpp`](hash.cpp))
 - [x] Linear Probing (Closed Hashing) with `EMPTY` / `OCCUPIED` / `DELETED` states ([`hashuh/`](hashuh/README.md))
 - [x] 22 DSA & LeetCode Hashing Problems across 9 patterns ([`hashuh/`](hashuh/README.md))
+- [x] CMSC 123 Exam Prep — Twisted Implementations, ADT-Only Applications & 100-pt Mock Exam ([`cmsc123/`](cmsc123/README.md))
 
 ## Related Repositories
 
