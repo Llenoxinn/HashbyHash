@@ -108,6 +108,7 @@ g++ -std=c++17 -Wall -Wextra hashuh/easy/01-design-hashset-solved/01-design-hash
 
 ## Companion Resources
 
+- **Black-Box ADT Showcase:** [`hashuh/adt/`](adt/README.md) — Shared `HashTable` & `HashMap<K, V>` ADT header ([`hash_adt.hpp`](adt/hash_adt.hpp)) running identical LeetCode solutions on both Chaining and Probing backends
 - **Repository Root:** [`HashbyHash`](../README.md) · [`hashnotes.md`](../hashnotes.md) · [`hash.cpp`](../hash.cpp)
 - **Coursework Hub:** [`Data-Structures-Machine-Problems`](https://github.com/Llenoxinn/Data-Structures-Machine-Problems) (BST chaining in `hash.cpp` builds on [`MP 11`](https://github.com/Llenoxinn/Data-Structures-Machine-Problems/tree/main/MP%2011))
 - **Sibling Playbook:** [`Heap-Heap-Hooray / heaps-dont-lie`](https://github.com/Llenoxinn/Heap-Heap-Hooray/tree/main/heaps-dont-lie) — Heap & Priority Queue DSA/LeetCode Playbook
