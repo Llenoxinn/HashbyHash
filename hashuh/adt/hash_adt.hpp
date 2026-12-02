@@ -5,7 +5,7 @@
 #include <vector>
 using namespace std;
 
-// Hash helper overloads for standard key types (no std::unordered_map / std::hash)
+// Custom hash helper overloads for standard key types (from-scratch hashing)
 inline int adtHashKey(int key, int cap) {
     long long k = key;
     return (int)(((k % cap) + cap) % cap);
